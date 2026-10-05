@@ -55,6 +55,13 @@ Each of these is designed as far as its entry records and waits for its trigger;
   One rule covers both: a missing entry takes a retired entry's place; otherwise it goes directly after the declared entry before it; and the first declared entry, with none before it, anchors where the list's own semantics want the standard — at the front of a script, which runs top to bottom, and at the back of an import list, where the later entry wins.
   It changes only where a newly added entry lands, so adopting it moves no entry a consumer already has.
   Trigger: the next rule contributing to a list, which would otherwise pick one of the two; or a consumer surprised by the difference.
+- **A declared order moves no entry a consumer already has.** `ComposerScript` enforces that each declared command is present and places only a missing one, so a standard that reorders its declaration changes the scripts it creates and leaves every existing one as it is.
+  Order is not part of what the rule checks either, so a consumer that moves a declared command later in its script still passes `sync --check`.
+  Met on 2026-10-05: an org standard moved `@standards-check` from the end of an aggregate `check` script to its front, so a drifted standard fails before the slow tools run, and its 8 consumers kept the old order until the entry was removed from each by hand and synced again.
+  Direction: an optional `ordered:` on `ComposerScript`, defaulting to `false` so adding it is non-breaking, under which the declared commands must stand in their declared relative order, a sync moves the ones out of place, and `explain()` names them as drift.
+  The design question is where a project's own command goes when the declared commands around it move; merged declarations already have an order, the order the standards are declared in, so several standards compose without a new rule.
+  The import-tier rules would face the same choice with more at stake, since their order is semantic: the later entry wins.
+  Trigger: a second standard that needs its declared order kept, or a consumer whose reordered script runs a slow tool before the check meant to run first.
 - **Union returns for same-label blocks** (a `GitignoreRule` opting in) — the default stays last-wins; union arrives as chosen construction behaviour with a pre-fold coalesce step, and the pre-fold merge that `ContributesToList` introduced is that step.
 - **A generic `ImportRule` convenience** over the per-tool classes — trigger: the tail of tools grows long; never first.
 - **The per-root rule-factory seam** — trigger: the first real consumer with sync roots below the project top (a central-vendor monorepo).
