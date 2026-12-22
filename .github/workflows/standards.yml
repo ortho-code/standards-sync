@@ -7,6 +7,10 @@ on:
       - main
       - master
 
+# Must equal `extra.branch-alias` in composer.json. A pull request checks out a commit no branch holds, so composer cannot apply the alias, and the standard's requirement on this package then fails against the root package.
+env:
+  COMPOSER_ROOT_VERSION: 0.4.x-dev
+
 jobs:
   standards:
     runs-on: ubuntu-26.04
