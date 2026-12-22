@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\OrthoCode\StandardsSync\Unit\Formats\Xml;
 
 use OrthoCode\StandardsSync\Formats\Xml\XmlElementWriter;
+use OrthoCode\StandardsSync\Formats\Xml\XmlScan;
 use OrthoCode\StandardsSync\Testing\FileContent;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -13,6 +14,7 @@ use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
 #[CoversClass(XmlElementWriter::class)]
+#[CoversClass(XmlScan::class)]
 final class XmlElementWriterTest extends TestCase
 {
     public function testReadsAnAttributeFromASingleLineOpenTag(): void
