@@ -24,7 +24,7 @@ use OrthoCode\StandardsSync\Testing\Validation\YamlValidator;
  * Framework-neutral: it returns the differences, so consumers assert with whatever they use.
  * Synced files are additionally asserted to parse (nette/neon; ext-dom for XML, plus psalm's config.xsd via vimeo/psalm and phpunit's phpunit.xsd via phpunit/phpunit; ext-json for JSON; colinodell/json5 for JSON5; symfony/yaml for YAML), so a writer can never produce syntactically broken output unnoticed; a synced file whose parser is not installed fails loud rather than skipping silently.
  */
-final class SyncFixtureTester
+final readonly class SyncFixtureTester
 {
     /** The current-directory root every fixture repo is synced against. */
     private const string ROOT = '.';
@@ -35,12 +35,12 @@ final class SyncFixtureTester
     public const string EXPECTED = 'expected';
 
     /** @var list<SyncedFileValidator> */
-    private readonly array $validators;
+    private array $validators;
 
     /** @param list<SyncedFileValidator>|null $validators the checks run over synced output; null means all shipped validators */
     public function __construct(
-        private readonly Filesystem $filesystem = new SymfonyFilesystem(),
-        private readonly SyncTester $syncTester = new SyncTester(),
+        private Filesystem $filesystem = new SymfonyFilesystem(),
+        private SyncTester $syncTester = new SyncTester(),
         ?array $validators = null,
     ) {
         $this->validators = $validators ?? [new NeonValidator(), new XmlValidator(), new PsalmConfigValidator(), new PhpUnitConfigValidator(), new JsonValidator(), new Json5Validator(), new YamlValidator()];

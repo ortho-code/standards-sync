@@ -379,7 +379,7 @@ final readonly class JsonObjectWriter
         }
 
         if ($indent === null) {
-            return '[' . implode(', ', array_map(static fn(string $entry): string => self::encode($entry), $value)) . ']';
+            return '[' . implode(', ', array_map(self::encode(...), $value)) . ']';
         }
 
         $entries = array_map(static fn(string $entry): string => $indent . $unit . self::encode($entry), $value);

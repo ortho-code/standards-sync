@@ -23,7 +23,7 @@
     "deptrac/deptrac": "^4",
     "nette/neon": "^3.4",
     "phpunit/phpunit": "^13.2",
-    "rector/rector": "^2.5",
+    "rector/rector": "^2.9.7",
     "symplify/easy-coding-standard": "^13.3.2",
     "vimeo/psalm": "^6.14",
     "phpstan/phpstan": "^2.2",

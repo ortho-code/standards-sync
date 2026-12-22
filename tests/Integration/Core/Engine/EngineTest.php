@@ -450,11 +450,11 @@ final class EngineTest extends TestCase
     {
         $target = is_string($target) ? FileTarget::fromString($target) : $target;
 
-        return new class ($target, $apply) implements Rule {
+        return new readonly class ($target, $apply) implements Rule {
             /** @param Closure(?string): ?string $apply */
             public function __construct(
-                private readonly FileTarget $target,
-                private readonly Closure $apply,
+                private FileTarget $target,
+                private Closure $apply,
             ) {}
 
             public function target(): FileTarget

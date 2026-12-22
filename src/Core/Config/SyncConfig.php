@@ -31,7 +31,7 @@ final readonly class SyncConfig
     public function withRoots(array $roots): self
     {
         return new self(
-            array_map(static fn(string $root): Path => Path::fromString($root), $roots),
+            array_map(Path::fromString(...), $roots),
             $this->ruleSets,
         );
     }
