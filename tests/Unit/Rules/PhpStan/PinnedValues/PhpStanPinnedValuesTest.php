@@ -247,5 +247,4 @@ final class PhpStanPinnedValuesTest extends TestCase
             ],
         ]));
     }
-
 }

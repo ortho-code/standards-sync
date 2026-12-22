@@ -169,5 +169,4 @@ final class ManagedBlockTest extends TestCase
     {
         return new ManagedBlock(FileTarget::fromString($target), Label::fromString($label), $content);
     }
-
 }

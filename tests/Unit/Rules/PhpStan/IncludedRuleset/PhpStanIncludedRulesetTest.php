@@ -257,5 +257,4 @@ final class PhpStanIncludedRulesetTest extends TestCase
     {
         return new PhpStanIncludedRuleset(ruleset: self::IMPORT);
     }
-
 }
