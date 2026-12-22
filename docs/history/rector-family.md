@@ -44,7 +44,7 @@ Raised during the ECS build and applied to both fluent base-set rules (`RectorBa
 
 ## Changed 2026-09-29 — the base set contributes to `withSets()`
 
-`RectorBaseSet` implements `ContributesToList` with the list key `withSets`, per [the cross-family decision](rule-model.md#decided-2026-09-29--the-import-tier-rules-contribute-to-their-lists-and-a-replacement-takes-its-predecessors-place).
+`RectorBaseSet` implements `ContributesToList` with the list key `withSets`, per [the cross-family decision](../decisions/0053-import-tier-rules-contribute-and-a-replacement-takes-its-place.md).
 The lock records the rendered entry (`__DIR__ . '/…'`), so a moved set file is retracted and its successor takes its line, trailing comma and comment included; a set nobody declares any more is removed; declarations merge, a set declared twice counting once.
 `FluentChainWriter` gained `readArrayEntries()` and `removeArrayEntries()`, and `ensureArrayEntry()` takes the entries an entry replaces; its array scan is shared by all three.
 A spelling the lock never recorded is still the project's: a hand-written variant of the entry stays beside the canonical one, as before.

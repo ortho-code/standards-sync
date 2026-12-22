@@ -51,6 +51,6 @@ The fluent-only scope above parked its refusal of the include-chain variant behi
 
 ## Changed 2026-09-29 — the base set contributes to `withSets()`
 
-`EcsBaseSet` implements `ContributesToList` with the list key `withSets`, as its Rector twin does — see [the Rector entry](rector-family.md#changed-2026-09-29--the-base-set-contributes-to-withsets) and [the cross-family decision](rule-model.md#decided-2026-09-29--the-import-tier-rules-contribute-to-their-lists-and-a-replacement-takes-its-predecessors-place).
+`EcsBaseSet` implements `ContributesToList` with the list key `withSets`, as its Rector twin does — see [the Rector entry](rector-family.md#changed-2026-09-29--the-base-set-contributes-to-withsets) and [the cross-family decision](../decisions/0053-import-tier-rules-contribute-and-a-replacement-takes-its-place.md).
 The additive tier layering recorded under the 2026-08-02 decision keeps its outcome: a second tier's set now merges into the base tier's declaration instead of folding after it, and the consumer config still carries both entries in declaration order, pinned by the `Ecs/Family` scenario, whose lock records both.
 

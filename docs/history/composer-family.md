@@ -85,14 +85,14 @@ The ownership itself stands for now: the declared commands, merged, are exactly 
 **Why.** A framework standard declared beside a tier needs one more step in the aggregate the tier declares.
 With one declaration owning the script, it could only restate the tier's whole list, which differs per tier, so the framework standard would have had to exist once per tier; and whichever rule set came later replaced the other's list with nothing reported.
 
-**What it does instead.** Declarations of one script merge before the fold, through the engine's `ContributesToList` seam (recorded in [rule-model.md](rule-model.md#decided-2026-09-28--contributions-to-one-list-merge-before-the-fold)): in declaration order, each adding its commands after the earlier ones', a command declared twice counting once.
+**What it does instead.** Declarations of one script merge before the fold, through the engine's `ContributesToList` seam (recorded in [rule-model.md](../decisions/0049-list-contributions-merge-before-the-fold.md)): in declaration order, each adding its commands after the earlier ones', a command declared twice counting once.
 The merged list is still exactly what the script runs, so a command a project added is still removed; keeping those needs the engine to remember what the standards declared, which is a later step.
 **A same-name declaration therefore adds rather than replaces**, which retires the override the authoring guide documented for scripts.
 No known standard relied on it.
 
 **One form, no named constructor.** A `createExtension()` beside the owning constructor was in the design and dropped before the build, because the split decided only two merge details.
 The owner's commands going first is what declaration order already does — the engine's general rule, and for the import-tier rules also the tool's own precedence.
-A later owning declaration replacing an earlier one had no user; what it would serve, a child standard dropping a parent's step, is enforce-absence and is on the [roadmap](../roadmap.md) with its trigger.
+A later owning declaration replacing an earlier one had no user; what it would serve, a child standard dropping a parent's step, is enforce-absence and is on the [roadmap](../roadmap/0015-an-entry-that-must-be-absent.md) with its trigger.
 
 **Rejected alternatives, in the order they were weighed.**
 An order-dependent append rule beside the owning one — prototyped 2026-09-28 against the engine: declared after the tier it worked, declared before it the step vanished with `--check` green, and any unrelated drift in the manifest reported both rules as drifting although neither changed the outcome.
@@ -109,7 +109,7 @@ So an aggregate calling a script nobody declares any more skips that check silen
 The 2026-08-11 decision "`ComposerScript` owns its named script" is superseded: the rule now declares commands a script runs rather than the script's whole content.
 
 **Why.** Ownership removed every command a project added to a declared script, and the merged exact list of the previous entry still did, so a consumer could not add a step of its own to an aggregate at all.
-Keeping those commands needed the lock ([rule-model.md](rule-model.md#decided-2026-09-28--a-lock-records-what-list-contributions-declared)), because without it a command the standards stop declaring would look exactly like one the project added and stay forever.
+Keeping those commands needed the lock ([rule-model.md](../decisions/0050-a-lock-records-what-list-contributions-declared.md)), because without it a command the standards stop declaring would look exactly like one the project added and stay forever.
 
 **What it does.** Each declared command is enforced present, and a missing one is inserted after the command declared before it, so a project that deleted `@app-sync-check` gets it back first.
 Every other command in the script is the project's and stays where the project put it; only presence is enforced, so a project may reorder.
@@ -125,7 +125,7 @@ That follows directly from never removing what a project wrote and retracting on
 **Rejected alternatives.**
 Tolerant ownership without memory, the owner enforcing a leading prefix and keeping the rest — it cannot retract, so a tier dropping `@app-phpcs` would leave it running in every consumer.
 The merged exact list, which the previous entry built — order-independent and accurate in the report, but it removes what a project added, which was the requirement it failed.
-A strict mode restoring it where a standard needs a script to run nothing it did not declare is on the [roadmap](../roadmap.md), deferred with its trigger.
+A strict mode restoring it where a standard needs a script to run nothing it did not declare is on the [roadmap](../roadmap/0014-an-exclusive-composer-script.md), deferred with its trigger.
 
 **Also changed.** A string-valued script whose one command is the declared one is left as written instead of being rewritten into the list form: the value is compliant, so its bytes stay.
 `JsonObjectWriter::readList()` reads a lone string as a one-entry list, the one-or-many shorthand composer's `scripts` accept.

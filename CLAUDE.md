@@ -8,7 +8,7 @@ Public and published; keep this file project-facing (no personal workflow prefs)
 
 `docs/` is the living design record **and** the project documentation — the repo stands alone without this file.
 
-- Design: [design.md](docs/design.md) — the current design core (the `Rule` contract, the tiers, resolution, composition, the `Authoring/` layer); what is ahead in [roadmap.md](docs/roadmap.md). The dated decision trail — per topic and per tool family — lives in [docs/history/](docs/history/README.md).
+- Design: [design.md](docs/design.md) — the current design core (the `Rule` contract, the tiers, resolution, composition, the `Authoring/` layer); what is ahead in [docs/roadmap/](docs/roadmap/README.md), one file per item. The dated decision trail — per topic and per tool family — lives in [docs/history/](docs/history/README.md).
 - Architecture + invariants: [architecture.md](docs/architecture.md) — the pipeline, layers, seams; hold the invariants.
 - Authoring an org package: [authoring-org-packages.md](docs/authoring-org-packages.md).
 - Rule catalog (generated, never hand-edited): [docs/rules/](docs/rules/README.md) — regenerate with `composer app-generate-rule-catalog` after any scenario fixture or provider change; a freshness test fails while it is stale.

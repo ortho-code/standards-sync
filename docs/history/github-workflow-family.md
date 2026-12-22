@@ -4,7 +4,7 @@ Part of the [rule-model design record](rule-model.md), split out per family; the
 
 ## Agreed 2026-09-30 — a workflow is held to containment, not to a managed block
 
-**Why.** A standard that ships a CI workflow as a managed block owns the whole file, because a single-document YAML block cannot be followed by more of the document (the [roadmap's block extension-point entry](../roadmap.md)).
+**Why.** A standard that ships a CI workflow as a managed block owns the whole file, because a single-document YAML block cannot be followed by more of the document (the [roadmap's block extension-point entry](../roadmap/0006-a-managed-block-has-no-extension-point.md)).
 So a repository can add nothing to a declared job — no step, no input, no service, no job of its own beside it — and it cannot take an action or runner update ahead of the standard: a bot updating the synced copy fails `sync --check` until a release of the standard carries the same update, which ties every consumer's CI to that release cycle.
 Both are one mismatch: a block is a copy, and the engine's positioning is floors, not copies ([design.md](../design.md)).
 

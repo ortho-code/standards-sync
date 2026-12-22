@@ -1,5 +1,7 @@
-# The decision trail
+# History
 
-The dated record of how the engine got here: every decision with its date, its reasoning, and the alternatives rejected. Entries are **append-only** — a later entry supersedes an earlier one and says so; nothing is rewritten. The current state distilled from this trail lives one level up in [docs/](../README.md).
+What is not a decision but explains how the engine got here: what probes, reviews and bugs found, the overview of the rule model, the build sequence, the earlier approaches to this tool, and the prior art studied.
+The decisions themselves are numbered records in [decisions/](../decisions/README.md), and a finding that led to one links to it; the current state distilled from both lives one level up in [docs/](../README.md).
 
-**Restructured 2026-08-28.** The record and the current-state documentation were one interleaved genre until this date — dated entries carrying the living exposition between them. The split moved the trail here and distilled the current state into [design.md](../design.md), [roadmap.md](../roadmap.md), and the existing current pages. This deliberately narrows the earlier "no hand-written state pages" decision (recorded under Testing rules in [rule-model.md](rule-model.md)): the generated catalog remains the only current view *of the rule library*, while the design core and the roadmap gained hand-written current pages. Rejected alternative: the status quo — the mixed record had reached its recorded structural limit, and its process narration was where private context kept creeping into a now-public repo.
+Until 2026-12-22 this folder was the decision trail itself, append-only; its decisions were rewritten into records then, as [0070](../decisions/0070-decisions-are-numbered-records.md) records.
+The trail before that had been split from the current-state pages on 2026-08-28 ([0045](../decisions/0045-current-state-pages-and-a-dated-trail.md)).
