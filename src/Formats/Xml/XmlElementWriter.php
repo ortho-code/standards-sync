@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace OrthoCode\StandardsSync\Formats\Xml;
 
 use OrthoCode\StandardsSync\Core\Text\Lines;
-use InvalidArgumentException;
 
 /**
  * Reads or sets one attribute on a named element's open tag in XML text, found by XmlScan.
@@ -30,7 +29,7 @@ final readonly class XmlElementWriter
 
         $existing = $tag->attribute($attribute);
         if ($existing instanceof XmlAttribute) {
-            self::assertNeedsNoEncoding($value, $existing->quote());
+            XmlAttribute::assertWritableRaw($value, $existing->quote());
             if ($existing->value() === $value) {
                 return $content;
             }
@@ -38,7 +37,7 @@ final readonly class XmlElementWriter
             return substr($content, 0, $existing->valueStart()) . $value . substr($content, $existing->valueEnd());
         }
 
-        self::assertNeedsNoEncoding($value, self::INSERT_QUOTE);
+        XmlAttribute::assertWritableRaw($value, self::INSERT_QUOTE);
         $token = $attribute . '=' . self::INSERT_QUOTE . $value . self::INSERT_QUOTE;
 
         // An attribute-less tag gets the token right after the element name.
@@ -57,15 +56,5 @@ final readonly class XmlElementWriter
         preg_match('/^[ \t]*/', substr($content, $lineStart + 1), $indent);
 
         return substr($content, 0, $last->end()) . Lines::LINE_BREAK . $indent[0] . $token . substr($content, $last->end());
-    }
-
-    // Values are written raw, so anything XML would require entity-encoded is a caller error, refused loudly.
-    private static function assertNeedsNoEncoding(string $value, string $quote): void
-    {
-        foreach (['<', '&', $quote] as $needsEncoding) {
-            if (str_contains($value, $needsEncoding)) {
-                throw new InvalidArgumentException(sprintf('The attribute value "%s" cannot be written raw: "%s" would need entity encoding.', $value, $needsEncoding));
-            }
-        }
     }
 }

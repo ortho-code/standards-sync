@@ -15,10 +15,7 @@ final readonly class XmlScan
     private const string COMMENT_OPEN = '<!--';
     private const string COMMENT_CLOSE = '-->';
 
-    /**
-     * Locates the element's one open tag, skipping comments and requiring a name boundary so a longer element name never matches, then tokenizes what it writes.
-     * The end scan tracks quote state, so a ">" inside an attribute value does not close the tag.
-     */
+    /** Locates the element's one open tag, skipping comments and requiring a name boundary so a longer element name never matches, then tokenizes what it writes. */
     public static function openTag(string $content, string $element): XmlOpenTag
     {
         $comments = self::commentRanges($content);
@@ -45,7 +42,13 @@ final readonly class XmlScan
             throw new RuntimeException(sprintf('No <%s> open tag found; the file cannot be managed.', $element));
         }
 
-        $attributesStart = $tagStart + strlen($lead);
+        return self::tagAt($content, $element, $tagStart);
+    }
+
+    /** The open tag of the element starting at the offset; the end scan tracks quote state, so a ">" inside an attribute value does not close the tag. */
+    private static function tagAt(string $content, string $element, int $tagStart): XmlOpenTag
+    {
+        $attributesStart = $tagStart + strlen('<' . $element);
         $quote = null;
         for ($index = $attributesStart; $index < strlen($content); $index++) {
             $character = $content[$index];
