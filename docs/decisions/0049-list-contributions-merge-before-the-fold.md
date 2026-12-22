@@ -17,7 +17,7 @@ Declaration order therefore places contributions and never discards one.
 
 Standards declared side by side fold by resolved path in declaration order, and a rule whose value is a list could only own it, so a later declaration replaced an earlier one wholesale.
 A standard meant to be declared beside another — a framework standard beside a tier — had no way to add to what that one declares.
-The composer-script case forced the decision ([the composer-family entry](../history/composer-family.md#changed-2026-09-29--declarations-of-one-composer-script-merge)), but the shape is general: every import-tier rule contributes one entry to a list too.
+The composer-script case forced the decision ([0055](0055-declarations-of-one-composer-script-merge.md)), but the shape is general: every import-tier rule contributes one entry to a list too.
 
 ## Turned down
 

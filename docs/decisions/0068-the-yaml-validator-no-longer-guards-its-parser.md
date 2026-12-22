@@ -11,4 +11,4 @@ The fail-loud contract of 0035 is unchanged for the validators whose parser is a
 
 ## Why
 
-symfony/yaml moved to `require` with the YAML reader ([the GitHub workflow family](../history/github-workflow-family.md#agreed-2026-09-30--the-reader-a-hand-written-locator-that-decodes-each-value-alone)), so it installs wherever the engine does, and `YamlValidator`'s missing-parser branch could no longer be reached in any install; its message still told the reader to add symfony/yaml to `require-dev`.
+symfony/yaml moved to `require` with the YAML reader ([0063](0063-the-github-workflow-reader-decodes-each-value-alone.md)), so it installs wherever the engine does, and `YamlValidator`'s missing-parser branch could no longer be reached in any install; its message still told the reader to add symfony/yaml to `require-dev`.

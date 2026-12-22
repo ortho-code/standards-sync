@@ -34,4 +34,4 @@ Managed blocks never needed that, because their markers carry their own provenan
 ## Built
 
 2026-09-29: `standards-sync.lock` per root, planned as one more file, with `ContributesToList::entries()`; nothing was retracted through it yet.
-The same date, retraction through the lock: `ContributesToList::withRetired()`, through which the engine hands each contribution the entries it declared at the last sync and declares no longer, and `ComposerScript` keeping the project's commands ([the composer-family entry](../history/composer-family.md#changed-2026-09-29--the-projects-commands-stay-and-commands-the-standards-stop-declaring-are-retracted)).
+The same date, retraction through the lock: `ContributesToList::withRetired()`, through which the engine hands each contribution the entries it declared at the last sync and declares no longer, and `ComposerScript` keeping the project's commands ([0056](0056-the-projects-commands-stay-and-retired-ones-are-retracted.md)).

@@ -19,7 +19,7 @@ Expected trigger for enclosed-comment support: managed README sections — markd
 One rule's [candidates](0005-a-target-is-ordered-path-candidates.md) name the same file and format under the tool's different filenames (`phpstan.neon` vs `phpstan.dist.neon`); format alternatives are the separate per-format rules above.
 Consequence, held loosely: `ManagedBlockRule` requires all candidates to derive one comment syntax and refuses a mixed list at construction, because `apply()` cannot know which candidate resolved, making per-candidate syntax inexpressible — refusing loudly beats guessing the first candidate.
 Revisit against a real same-format case that needs differing syntaxes (that would be a per-candidate contract seam).
-*(That seam exists since the renovate design — the opt-in `AppliesAtPath`, 2026-08-13, see [the renovate design](../history/renovate-family.md#designed-2026-08-13--one-candidate-aware-rule-across-both-grammars-the-appliesatpath-seam); `ManagedBlockRule`'s adoption still waits for a real case.)*
+*(That seam exists since the renovate design — the opt-in `AppliesAtPath`, 2026-08-13, [0039](0039-renovate-one-candidate-aware-rule-and-applies-at-path.md); `ManagedBlockRule`'s adoption still waits for a real case.)*
 Related known gap: `ManagedBlockRule` creates on absence, so "block into whichever name exists, create nothing" would additionally need an abstain-when-absent construction flag — also deferred until a real case.
 
 ## Turned down

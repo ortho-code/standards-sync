@@ -15,10 +15,10 @@ The formats proved not format-generic — a neon list entry, a PHP import line a
   This was deliberately *not* held for a second user: the never-first discipline governs creating a *new* abstraction from concrete cases, while the `Formats/` layer is decided, verified architecture (three writers, one cross-family reuse) being applied to a rule that predates it — see the alignment principle in [conventions.md](../conventions.md).
   The future YAML twin (deptrac's `imports:` rule) mirrors `NeonListWriter` as a per-format sibling.
   *(Extended 2026-09-29: the rule contributes to `includes`, so an include the standards stop declaring is retracted and a replacement takes its place — see [0053](0053-import-tier-rules-contribute-and-a-replacement-takes-its-place.md).)*
-  *(Changed 2026-09-29: the per-format sibling became one writer both formats share — see [the deptrac entry](../history/deptrac-family.md#changed-2026-09-29--the-yaml-and-neon-list-writers-are-one-writer).)*
+  *(Changed 2026-09-29: the per-format sibling became one writer both formats share — see [0058](0058-one-list-writer-for-yaml-and-neon.md).)*
 - **Rule library layout (settled with R2):** concrete rules live under a top-level `Rules/` tree — Rector's engine-vs-rules split — grouped per mechanism (`Rules/Block/`, which also hosts the marker machinery) or per tool (`Rules/PhpStan/`).
   deptrac forbids `Core → Rules`, so the engine provably never references a concrete rule; shared per-tool knowledge sits in the tool's directory (`PhpStanConfigFile`).
-  *(Refined 2026-07-23: one folder per rule inside the group, and mechanism families under `Rules/General/` — see [the Rector revision](../history/rector-family.md#revised-2026-07-23-post-build-review--ship-the-import-only-park-the-floor-and-the-pin).)*
+  *(Refined 2026-07-23: one folder per rule inside the group, and mechanism families under `Rules/General/` — see [0019](0019-rector-ships-the-import-only.md).)*
   Text primitives (`Lines::LINE_BREAK` + `split`/`join` as the LF-convention seam, `Indent::TAB`) live in `Core/Text/`; format defaults reference them instead of restating the character.
 
 ## Turned down

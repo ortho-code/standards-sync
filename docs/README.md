@@ -26,7 +26,7 @@ The project documentation and its design record: the pages in this directory des
 ## History
 
 - [history/rule-model.md](history/rule-model.md) — the rule model's overview, the findings that shaped it, and the build sequence.
-- The tool families' trails: [phpstan](history/phpstan-family.md), [rector](history/rector-family.md), [ecs](history/ecs-family.md), [psalm](history/psalm-family.md), [composer](history/composer-family.md), [deptrac](history/deptrac-family.md), [renovate](history/renovate-family.md), [phpunit](history/phpunit-family.md), [github workflow](history/github-workflow-family.md).
-- [history/distribution.md](history/distribution.md) — the naming and release decisions.
+- The findings of the two tool families that have them: [ecs](history/ecs-family.md), [deptrac](history/deptrac-family.md).
+- [history/distribution.md](history/distribution.md) — what was found while distributing the engine and its standards.
 - [history/prior-approaches.md](history/prior-approaches.md) — the three earlier takes on this tool and what not to repeat.
 - [history/prior-art.md](history/prior-art.md) — how other ecosystems solved this (copier/cruft, projen, mrm, renovate) and the alternatives they suggest.

@@ -1,7 +1,7 @@
 # Roadmap
 
 What is ahead, one file per item with its trigger.
-The completed trail — everything already built, with dates and reasoning — is [the decision record's sequence](../history/rule-model.md#sequence).
+The completed trail — everything already built, with dates and reasoning — is [the build sequence](../history/rule-model.md#sequence), and the decisions behind it are [the decision records](../decisions/README.md).
 A finished item moves to [done/](done/README.md) with its line; a new item takes the number after the highest here and in `done/`.
 
 ## Before the first v1 tag
