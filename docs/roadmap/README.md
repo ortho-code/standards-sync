@@ -44,3 +44,5 @@ Each of these is designed as far as its entry records and waits for its trigger;
 - [0026](0026-test-coverage-on-demand.md) Test coverage on demand
 - [0027](0027-catalog-generation-for-org-packages.md) Catalog generation for org packages
 - [0028](0028-composer-requirement-ignores-sort-packages.md) `ComposerRequirement` ignores `sort-packages` when it adds a requirement
+- [0029](0029-the-fluent-chain-writer-manages-only-a-short-array.md) The fluent-chain writer manages only a multi-line short array
+- [0030](0030-a-managed-block-repeats-lines-the-file-already-has.md) A managed block repeats lines the file already has
