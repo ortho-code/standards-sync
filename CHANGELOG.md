@@ -2,7 +2,7 @@
 
 What changed in each release, for the projects consuming the standard through an org package.
 
-## Unreleased
+## 0.5.0 — 2026-12-23
 
 **New: `PhpCsIncludedRuleset`, which keeps a reference to a standard's phpcs ruleset in a project's phpcs config.** The project's own files, arguments and rules stay, and the reference goes before the project's first rule, so a property the project sets after it overrides what the shared ruleset configures.
 The reference is written as `./vendor/…`, the form phpcs resolves against the config's own folder, so phpcs finds the ruleset from any working directory; a reference a standard stops declaring is removed, or replaced in place by its successor, and a project without a phpcs config gets a `phpcs.xml` holding just the reference.
