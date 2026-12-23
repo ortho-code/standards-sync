@@ -1,6 +1,7 @@
 # Resolution prefers the dist candidate; same-side ambiguity refuses
 
 - **Date:** 2026-08-05
+- **Partly replaced** by [0072](0072-the-php-cs-fixer-family.md) on 2026-12-23: the php-cs-fixer family lists its dist file first, so a config-less project gets the committed file rather than php-cs-fixer's local override; resolution with both files present is unchanged.
 - **Area:** [design.md](../design.md), resolution; [rules/engine.md](../rules/engine.md)
 
 ## Decision

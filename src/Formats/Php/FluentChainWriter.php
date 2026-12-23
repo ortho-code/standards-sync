@@ -45,12 +45,14 @@ final readonly class FluentChainWriter
 
     /**
      * Ensures the block-form array argument of ->method([...]) holds the entry, creating the whole call when absent.
-     * An absent entry takes the place of the first entry of $replacing the array holds, keeping that line's indentation, trailing comma and comment, and is otherwise inserted after the last entry.
+     * An absent entry takes the place of the first entry of $replacing the array holds, keeping that line's indentation, trailing comma and comment; otherwise it goes on its own line right after $after when the array holds that entry, before the first entry when $first is set, and after the last entry by default.
      * Entries are matched on trimmed text with the trailing comma stripped; a single-line array is refused because managing it would need a rewrite of the caller's formatting.
      *
      * @param list<string> $replacing entries the entry supersedes, matched as the entry is
+     * @param string|null $after the entry it follows, so entries keep the order they are ensured in
+     * @param bool $first whether an entry with no $after in the array goes before the existing entries rather than after them
      */
-    public static function ensureArrayEntry(string $content, string $method, string $entry, array $replacing = []): string
+    public static function ensureArrayEntry(string $content, string $method, string $entry, array $replacing = [], ?string $after = null, bool $first = false): string
     {
         $array = self::arrayLines($content, $method);
         if ($array === null) {
@@ -73,9 +75,42 @@ final readonly class FluentChainWriter
 
         $firstIndex = array_key_first($entries);
         $indent = $firstIndex === null ? self::indentOf($lines[$closeLine]) . self::unit($lines) : self::indentOf($lines[$firstIndex]);
-        array_splice($lines, $closeLine, 0, [$indent . $entry . ',']);
+        $afterIndex = $after === null ? null : array_find_key($entries, static fn(string $text): bool => $text === $after);
+        $at = match (true) {
+            is_int($afterIndex) => $afterIndex + 1,
+            $first && $firstIndex !== null => $firstIndex,
+            default => $closeLine,
+        };
+        array_splice($lines, $at, 0, [(is_int($afterIndex) ? self::indentOf($lines[$afterIndex]) : $indent) . $entry . ',']);
 
         return Lines::join($lines);
+    }
+
+    /** The argument of the chain's ->method(...) call as written, trimmed, or null when the chain has no such call. */
+    public static function readCallArgument(string $content, string $method): ?string
+    {
+        $call = self::findCall($content, $method);
+
+        return $call === null ? null : trim(substr($content, $call[0] + 1, $call[1] - $call[0] - 1));
+    }
+
+    /**
+     * Sets the single argument of the chain's ->method(...) call: an existing argument is replaced, keeping everything around it, an equal one leaves the content untouched, and a missing call is appended as the chain's last call.
+     * The argument is written as given, so the caller renders it as PHP.
+     */
+    public static function writeCallArgument(string $content, string $method, string $argument): string
+    {
+        $call = self::findCall($content, $method);
+        if ($call === null) {
+            return self::appendCall($content, $method, ['->' . $method . '(' . $argument . ')']);
+        }
+
+        [$openAt, $closeAt] = $call;
+        if (trim(substr($content, $openAt + 1, $closeAt - $openAt - 1)) === $argument) {
+            return $content;
+        }
+
+        return substr($content, 0, $openAt + 1) . $argument . substr($content, $closeAt);
     }
 
     /**
@@ -116,11 +151,21 @@ final readonly class FluentChainWriter
     /** Appends ->method([entry,]) as the chain's last call, before the terminating semicolon, following the file's own indentation. */
     private static function appendArrayCall(string $content, string $method, string $entry): string
     {
+        return self::appendCall($content, $method, self::arrayCallLines($method, $entry, self::unit(Lines::split($content))));
+    }
+
+    /**
+     * Appends the call's lines, unindented, as the chain's last call before the terminating semicolon, indented as the chain is.
+     *
+     * @param non-empty-list<string> $callLines
+     */
+    private static function appendCall(string $content, string $method, array $callLines): string
+    {
         $lines = Lines::split($content);
         $lastIndex = self::terminatingLineIndex($lines, $method);
 
         $indent = self::chainIndent($lines, $lastIndex);
-        $call = array_map(static fn(string $line): string => $indent . $line, self::arrayCallLines($method, $entry, self::unit($lines)));
+        $call = array_map(static fn(string $line): string => $indent . $line, $callLines);
         $call[array_key_last($call)] .= ';';
         $lines[$lastIndex] = substr(rtrim($lines[$lastIndex]), 0, -1);
         array_splice($lines, $lastIndex + 1, 0, $call);

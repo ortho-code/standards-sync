@@ -7,6 +7,10 @@ What changed in each release, for the projects consuming the standard through an
 **New: `PhpCsIncludedRuleset`, which keeps a reference to a standard's phpcs ruleset in a project's phpcs config.** The project's own files, arguments and rules stay, and the reference goes before the project's first rule, so a property the project sets after it overrides what the shared ruleset configures.
 The reference is written as `./vendor/…`, the form phpcs resolves against the config's own folder, so phpcs finds the ruleset from any working directory; a reference a standard stops declaring is removed, or replaced in place by its successor, and a project without a phpcs config gets a `phpcs.xml` holding just the reference.
 
+**New: a php-cs-fixer family, which keeps a standard's php-cs-fixer rules in a project's `.php-cs-fixer.dist.php`.** A standard ships its rules as a php-cs-fixer rule set, and the project's config registers it, switches it on before the project's own rules, registers the custom fixers it names, and keeps the settings a rule set cannot carry, such as tab indentation and allowing risky rules.
+The project's finder and every rule it sets after the standard's stay its own, a fixer or set it already registers under an import is left as it is, and a project without a config gets a `.php-cs-fixer.dist.php` with a finder over the project folder.
+The config has to be one chain on a new `Config`, such as `return (new Config())->setRules([...]);`; a config built up in a variable is refused with a message saying so.
+
 **For rule authors:** fixture tests now check that a synced `.xml.dist` file is well-formed, as they already did for `.xml`.
 
 **For rule authors:** `YamlValidator` no longer takes a `parserInstalled:` argument, and never reports symfony/yaml as missing: it installs with the engine since 0.4.0, so the validator always has its parser.

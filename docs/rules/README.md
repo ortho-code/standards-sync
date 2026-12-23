@@ -18,6 +18,11 @@ Every example is generated from the scenario suite (`tests/Scenario`): the fixtu
   - [GitHubWorkflow](github/GitHubWorkflow.md)
 - **PhpCs**
   - [PhpCsIncludedRuleset](phpcs/PhpCsIncludedRuleset.md)
+- [PhpCsFixer](phpcsfixer/README.md)
+  - [PhpCsFixerCustomFixer](phpcsfixer/PhpCsFixerCustomFixer.md)
+  - [PhpCsFixerCustomRuleSet](phpcsfixer/PhpCsFixerCustomRuleSet.md)
+  - [PhpCsFixerEnabledRuleSet](phpcsfixer/PhpCsFixerEnabledRuleSet.md)
+  - [PhpCsFixerPinnedSettings](phpcsfixer/PhpCsFixerPinnedSettings.md)
 - [PhpStan](phpstan/README.md)
   - [PhpStanIncludedRuleset](phpstan/PhpStanIncludedRuleset.md)
   - [PhpStanMinLevel](phpstan/PhpStanMinLevel.md)

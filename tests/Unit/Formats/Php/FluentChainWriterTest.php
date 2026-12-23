@@ -540,4 +540,131 @@ final class FluentChainWriterTest extends TestCase
             FluentChainWriter::createArrayCall('withSets', '__DIR__ . \'/vendor/acme/standards/config/rector.php\''),
         );
     }
+
+    public function testAnEntryMarkedFirstGoesBeforeTheExistingEntries(): void
+    {
+        $content = FileContent::fromString(
+            <<<'PHP'
+                return (new Config())
+                    ->setRules([
+                        'yoda_style' => false,
+                        'binary_operator_spaces' => [
+                            'default' => 'single_space',
+                        ],
+                    ]);
+                PHP,
+        );
+
+        self::assertSame(
+            FileContent::fromString(
+                <<<'PHP'
+                    return (new Config())
+                        ->setRules([
+                            '@Acme/Standard' => true,
+                            'yoda_style' => false,
+                            'binary_operator_spaces' => [
+                                'default' => 'single_space',
+                            ],
+                        ]);
+                    PHP,
+            ),
+            FluentChainWriter::ensureArrayEntry($content, 'setRules', '\'@Acme/Standard\' => true', first: true),
+        );
+    }
+
+    public function testAnEntryFollowingAnotherGoesRightAfterIt(): void
+    {
+        $content = FileContent::fromString(
+            <<<'PHP'
+                return (new Config())
+                    ->setRules([
+                        '@Acme/Standard' => true, // the tier
+                        'yoda_style' => false,
+                    ]);
+                PHP,
+        );
+
+        self::assertSame(
+            FileContent::fromString(
+                <<<'PHP'
+                    return (new Config())
+                        ->setRules([
+                            '@Acme/Standard' => true, // the tier
+                            '@Acme/Framework' => true,
+                            'yoda_style' => false,
+                        ]);
+                    PHP,
+            ),
+            FluentChainWriter::ensureArrayEntry($content, 'setRules', '\'@Acme/Framework\' => true', after: '\'@Acme/Standard\' => true', first: true),
+        );
+    }
+
+    public function testReadsASingleArgumentAsWritten(): void
+    {
+        $content = FileContent::fromString(
+            <<<'PHP'
+                return (new Config())
+                    ->setIndent( "\t" )
+                    ->setRiskyAllowed(true);
+                PHP,
+        );
+
+        self::assertSame('"\t"', FluentChainWriter::readCallArgument($content, 'setIndent'));
+        self::assertNull(FluentChainWriter::readCallArgument($content, 'setLineEnding'));
+    }
+
+    public function testWritesBackADeviatingArgumentKeepingTheRestOfTheCall(): void
+    {
+        $content = FileContent::fromString(
+            <<<'PHP'
+                return (new Config())
+                    ->setIndent('    ') // four spaces
+                    ->setRiskyAllowed(true);
+                PHP,
+        );
+
+        self::assertSame(
+            FileContent::fromString(
+                <<<'PHP'
+                    return (new Config())
+                        ->setIndent("\t") // four spaces
+                        ->setRiskyAllowed(true);
+                    PHP,
+            ),
+            FluentChainWriter::writeCallArgument($content, 'setIndent', '"\t"'),
+        );
+    }
+
+    public function testAnEqualArgumentLeavesTheContentUntouched(): void
+    {
+        $content = FileContent::fromString(
+            <<<'PHP'
+                return (new Config())
+                    ->setRiskyAllowed( true );
+                PHP,
+        );
+
+        self::assertSame($content, FluentChainWriter::writeCallArgument($content, 'setRiskyAllowed', 'true'));
+    }
+
+    public function testAppendsAMissingCallAsTheChainsLastCall(): void
+    {
+        $content = FileContent::fromString(
+            <<<'PHP'
+                return (new Config())
+                	->setFinder($finder);
+                PHP,
+        );
+
+        self::assertSame(
+            FileContent::fromString(
+                <<<'PHP'
+                    return (new Config())
+                    	->setFinder($finder)
+                    	->setIndent("\t");
+                    PHP,
+            ),
+            FluentChainWriter::writeCallArgument($content, 'setIndent', '"\t"'),
+        );
+    }
 }
