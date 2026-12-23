@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<ruleset name="acme">
+    <rule ref="./vendor/acme/standards/phpcs/ruleset.xml"/>
+    <rule ref="./vendor/acme/framework/phpcs/ruleset.xml"/>
+    <rule ref="Generic.Commenting.Todo"/>
+</ruleset>

@@ -4,6 +4,11 @@ What changed in each release, for the projects consuming the standard through an
 
 ## Unreleased
 
+**New: `PhpCsIncludedRuleset`, which keeps a reference to a standard's phpcs ruleset in a project's phpcs config.** The project's own files, arguments and rules stay, and the reference goes before the project's first rule, so a property the project sets after it overrides what the shared ruleset configures.
+The reference is written as `./vendor/…`, the form phpcs resolves against the config's own folder, so phpcs finds the ruleset from any working directory; a reference a standard stops declaring is removed, or replaced in place by its successor, and a project without a phpcs config gets a `phpcs.xml` holding just the reference.
+
+**For rule authors:** fixture tests now check that a synced `.xml.dist` file is well-formed, as they already did for `.xml`.
+
 **For rule authors:** `YamlValidator` no longer takes a `parserInstalled:` argument, and never reports symfony/yaml as missing: it installs with the engine since 0.4.0, so the validator always has its parser.
 
 ## 0.4.0 — 2026-09-30

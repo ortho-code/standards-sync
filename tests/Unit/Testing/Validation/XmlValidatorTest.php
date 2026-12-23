@@ -39,6 +39,14 @@ final class XmlValidatorTest extends TestCase
         new XmlValidator()->assertValid('./broken.xml', FileContent::fromString('<foo><bar></foo>'));
     }
 
+    public function testFailsLoudOnAMalformedDistributedXmlFile(): void
+    {
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessageIsOrContains('The synced ./phpcs.xml.dist is not well-formed XML');
+
+        new XmlValidator()->assertValid('./phpcs.xml.dist', FileContent::fromString('<foo><bar></foo>'));
+    }
+
     public function testIgnoresAFileThatIsNotXml(): void
     {
         $this->expectNotToPerformAssertions();

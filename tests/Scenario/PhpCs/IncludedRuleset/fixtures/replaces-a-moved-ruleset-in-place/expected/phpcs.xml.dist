@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<ruleset name="acme">
+    <rule ref="./vendor/acme/standards/phpcs/ruleset.xml"/> <!-- the org ruleset -->
+    <rule ref="Generic.Commenting.Todo"/>
+</ruleset>

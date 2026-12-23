@@ -16,6 +16,8 @@ Every example is generated from the scenario suite (`tests/Scenario`): the fixtu
   - [ManagedBlock](general/ManagedBlock.md)
 - **GitHub**
   - [GitHubWorkflow](github/GitHubWorkflow.md)
+- **PhpCs**
+  - [PhpCsIncludedRuleset](phpcs/PhpCsIncludedRuleset.md)
 - [PhpStan](phpstan/README.md)
   - [PhpStanIncludedRuleset](phpstan/PhpStanIncludedRuleset.md)
   - [PhpStanMinLevel](phpstan/PhpStanMinLevel.md)

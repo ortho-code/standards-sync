@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<ruleset name="project">
+    <rule ref="./vendor/acme/standards/phpcs/ruleset.xml"/>
+</ruleset>

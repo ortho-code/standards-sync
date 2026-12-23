@@ -77,3 +77,4 @@ Records are numbered by the date of the decision, so a new one takes the number 
 | [0068](0068-the-yaml-validator-no-longer-guards-its-parser.md) | 2026-10-01 | The YAML validator no longer guards its parser |
 | [0069](0069-the-roadmap-is-a-folder-of-items.md) | 2026-12-22 | The roadmap is a folder of numbered items |
 | [0070](0070-decisions-are-numbered-records.md) | 2026-12-22 | Decisions are numbered records |
+| [0071](0071-the-phpcs-family.md) | 2026-12-23 | The phpcs family: one rule that references a shared ruleset |

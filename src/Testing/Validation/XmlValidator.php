@@ -7,15 +7,16 @@ namespace OrthoCode\StandardsSync\Testing\Validation;
 use DOMDocument;
 use RuntimeException;
 
-/** Every synced .xml file must be well-formed — unguarded, since ext-dom is a hard engine requirement. Pure format knowledge; tool-level schema checks are separate validators. */
+/** Every synced .xml or .xml.dist file must be well-formed — unguarded, since ext-dom is a hard engine requirement. Pure format knowledge; tool-level schema checks are separate validators. */
 final readonly class XmlValidator implements SyncedFileValidator
 {
-    private const string EXTENSION = '.xml';
+    /** XML files by name, the distributed variant included, which tools read in place of the plain name. */
+    private const array EXTENSIONS = ['.xml', '.xml.dist'];
 
     #[\Override]
     public function assertValid(string $path, string $content): void
     {
-        if (!str_ends_with($path, self::EXTENSION)) {
+        if (!array_any(self::EXTENSIONS, static fn(string $extension): bool => str_ends_with($path, $extension))) {
             return;
         }
 

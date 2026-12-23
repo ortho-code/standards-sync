@@ -23,7 +23,7 @@ Where a standard contributes to a list the project shares — a composer script'
 
 ## Authoring a standard
 
-An org package requires `ortho-code/standards-sync`, extends `Standard`, declares rules per file, and ships shared content under `templates/`, which rules reach through the self-locating `Package`. The rule library covers managed marker blocks (any comment-bearing file: `.editorconfig`, `.gitignore`, CI workflows) plus per-tool families for PHPStan, Rector, ECS, Psalm, composer.json, Deptrac, Renovate and PHPUnit. The full guide: [authoring-org-packages.md](docs/authoring-org-packages.md).
+An org package requires `ortho-code/standards-sync`, extends `Standard`, declares rules per file, and ships shared content under `templates/`, which rules reach through the self-locating `Package`. The rule library covers managed marker blocks (any comment-bearing file: `.editorconfig`, `.gitignore`, CI workflows) plus per-tool families for PHPStan, Rector, ECS, Psalm, phpcs, composer.json, Deptrac, Renovate and PHPUnit. The full guide: [authoring-org-packages.md](docs/authoring-org-packages.md).
 
 Managed blocks are labelled marker regions — the inside is owned by the standard and synced, everything outside belongs to the repo:
 

@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<ruleset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="acme-plugin"
+         xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/PHPCSStandards/PHP_CodeSniffer/master/phpcs.xsd">
+
+    <description>The plugin's own checks</description>
+
+    <file>src</file>
+    <file>acme-plugin.php</file>
+
+    <arg name="extensions" value="php"/>
+    <arg name="basepath" value="."/>
+
+    <!-- Documentation checks, off for now. -->
+    <!--<rule ref="WordPress-Docs"/>-->
+
+    <config name="minimum_wp_version" value="6.0"/>
+
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array">
+                <element value="acme-plugin"/>
+            </property>
+        </properties>
+    </rule>
+
+    <rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+        <properties>
+            <property name="prefixes" type="array">
+                <element value="acme"/>
+            </property>
+        </properties>
+    </rule>
+
+</ruleset>
