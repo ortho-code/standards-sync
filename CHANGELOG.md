@@ -2,7 +2,7 @@
 
 What changed in each release, for the projects consuming the standard through an org package.
 
-## Unreleased
+## 0.5.1 — 2026-12-23
 
 **Projects on Symfony 7.4 can now install the engine.** It accepts symfony/console, symfony/filesystem and symfony/yaml at `^7.4 || ^8.1`, where it required `^8.1`, so an application on Symfony 7.4 LTS, or one whose other development tools keep symfony/console on 7, no longer fails to resolve.
 
