@@ -2,6 +2,10 @@
 
 What changed in each release, for the projects consuming the standard through an org package.
 
+## Unreleased
+
+**Projects on Symfony 7.4 can now install the engine.** It accepts symfony/console, symfony/filesystem and symfony/yaml at `^7.4 || ^8.1`, where it required `^8.1`, so an application on Symfony 7.4 LTS, or one whose other development tools keep symfony/console on 7, no longer fails to resolve.
+
 ## 0.5.0 — 2026-12-23
 
 **New: `PhpCsIncludedRuleset`, which keeps a reference to a standard's phpcs ruleset in a project's phpcs config.** The project's own files, arguments and rules stay, and the reference goes before the project's first rule, so a property the project sets after it overrides what the shared ruleset configures.

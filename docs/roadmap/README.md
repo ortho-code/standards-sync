@@ -40,7 +40,6 @@ Each of these is designed as far as its entry records and waits for its trigger;
 - [0022](0022-enclosed-comment-marker-support.md) Enclosed-comment marker support
 - [0023](0023-a-configurable-distributed-directory.md) A configurable distributed directory
 - [0024](0024-vendor-access-for-the-other-formats.md) Vendor access for the other formats
-- [0025](0025-symfony-7-applications-cannot-install-the-engine.md) Symfony 7 applications cannot install the engine
 - [0026](0026-test-coverage-on-demand.md) Test coverage on demand
 - [0027](0027-catalog-generation-for-org-packages.md) Catalog generation for org packages
 - [0028](0028-composer-requirement-ignores-sort-packages.md) `ComposerRequirement` ignores `sort-packages` when it adds a requirement

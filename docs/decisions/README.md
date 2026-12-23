@@ -79,3 +79,4 @@ Records are numbered by the date of the decision, so a new one takes the number 
 | [0070](0070-decisions-are-numbered-records.md) | 2026-12-22 | Decisions are numbered records |
 | [0071](0071-the-phpcs-family.md) | 2026-12-23 | The phpcs family: one rule that references a shared ruleset |
 | [0072](0072-the-php-cs-fixer-family.md) | 2026-12-23 | The php-cs-fixer family: a shared rule set, its custom fixers and the settings no set can carry |
+| [0073](0073-the-engine-runs-on-symfony-7-4-and-8.md) | 2026-12-23 | The engine runs on Symfony 7.4 and 8 |

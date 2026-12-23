@@ -13,9 +13,9 @@
     "ext-iconv": "*",
     "composer-runtime-api": "^2.1",
     "composer/semver": "^3.4",
-    "symfony/console": "^8.1",
-    "symfony/filesystem": "^8.1",
-    "symfony/yaml": "^8.1"
+    "symfony/console": "^7.4 || ^8.1",
+    "symfony/filesystem": "^7.4 || ^8.1",
+    "symfony/yaml": "^7.4 || ^8.1"
   },
   "require-dev": {
     "ortho-code/coding-standards": "^0.4",
